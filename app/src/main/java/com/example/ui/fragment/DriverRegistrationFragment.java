@@ -16,6 +16,7 @@ import com.example.R;
 import com.example.data.entity.Driver;
 import com.example.data.repository.Callback;
 import com.example.databinding.FragmentDriverRegistrationBinding;
+import com.example.util.WhatsAppHelper;
 import com.example.validation.ValidationResult;
 import com.example.validation.ValidationUtils;
 import com.example.viewmodel.DriverViewModel;
@@ -313,7 +314,13 @@ public class DriverRegistrationFragment extends Fragment {
                     if (newId != null && newId > 0) {
                         isFormDirty = false;
                         Toast.makeText(requireContext(), R.string.msg_driver_saved, Toast.LENGTH_SHORT).show();
+                        String whatsappMsg = "Hello " + name + ",\n\nYour driver registration with Travel Manager is complete!\n" +
+                                "• Driver ID: " + newId + "\n" +
+                                "• Location: " + loc + "\n" +
+                                "• Driving Experience: " + exp + " years\n\n" +
+                                "Thank you for joining Travel Manager!";
                         clearForm();
+                        WhatsAppHelper.promptAndSendWhatsApp(requireContext(), name, phone, whatsappMsg);
                     } else {
                         Toast.makeText(requireContext(), "Failed to save driver record.", Toast.LENGTH_SHORT).show();
                     }

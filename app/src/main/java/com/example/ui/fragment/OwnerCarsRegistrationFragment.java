@@ -20,6 +20,7 @@ import com.example.data.repository.TravelRepository;
 import com.example.databinding.FragmentOwnerCarsRegistrationBinding;
 import com.example.model.CarFormItem;
 import com.example.ui.adapter.CarFormAdapter;
+import com.example.util.WhatsAppHelper;
 import com.example.validation.ValidationResult;
 import com.example.validation.ValidationUtils;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -433,11 +434,17 @@ public class OwnerCarsRegistrationFragment extends Fragment implements CarFormAd
                 if (savedOwnerId != null && savedOwnerId > 0) {
                     isFormDirty = false;
                     Toast.makeText(requireContext(), R.string.msg_owner_cars_saved, Toast.LENGTH_SHORT).show();
+                    String whatsappMsg = "Hello " + ownerName + ",\n\nYour owner & car registration with Travel Manager is complete!\n" +
+                            "• Owner Name: " + ownerName + "\n" +
+                            "• Location: " + ownerLoc + "\n" +
+                            "• Registered Vehicles: " + cars.size() + "\n\n" +
+                            "Thank you for managing your fleet with Travel Manager!";
                     if (isEditMode) {
                         navigateBackToOwnerRecords();
                     } else {
                         clearForm();
                     }
+                    WhatsAppHelper.promptAndSendWhatsApp(requireContext(), ownerName, ownerPhone, whatsappMsg);
                 } else {
                     Toast.makeText(requireContext(), "Failed to save owner and car details.", Toast.LENGTH_SHORT).show();
                 }

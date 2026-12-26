@@ -19,6 +19,7 @@ import com.example.data.entity.Owner;
 import com.example.data.repository.Callback;
 import com.example.databinding.FragmentCarRegistrationBinding;
 import com.example.model.CarWithOwner;
+import com.example.util.WhatsAppHelper;
 import com.example.validation.ValidationResult;
 import com.example.validation.ValidationUtils;
 import com.example.viewmodel.CarViewModel;
@@ -538,8 +539,14 @@ public class CarRegistrationFragment extends Fragment {
                         if (carId != null && carId > 0) {
                             isFormDirty = false;
                             Toast.makeText(requireContext(), R.string.msg_car_owner_saved, Toast.LENGTH_SHORT).show();
+                            String whatsappMsg = "Hello " + ownerName + ",\n\nYour car & owner registration with Travel Manager is complete!\n" +
+                                    "• Car Name: " + carName + " (" + modelYear + ")\n" +
+                                    "• Location: " + carLoc + "\n" +
+                                    "• Owner Name: " + ownerName + "\n\n" +
+                                    "Thank you for managing your vehicle with Travel Manager!";
                             clearCarForm();
                             loadOwnersList();
+                            WhatsAppHelper.promptAndSendWhatsApp(requireContext(), ownerName, ownerPhone, whatsappMsg);
                         } else {
                             Toast.makeText(requireContext(), "Failed to save car and owner.", Toast.LENGTH_SHORT).show();
                         }
