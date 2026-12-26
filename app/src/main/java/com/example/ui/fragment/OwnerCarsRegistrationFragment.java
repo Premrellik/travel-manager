@@ -438,7 +438,7 @@ public class OwnerCarsRegistrationFragment extends Fragment implements CarFormAd
                             "• Owner Name: " + ownerName + "\n" +
                             "• Location: " + ownerLoc + "\n" +
                             "• Registered Vehicles: " + cars.size() + "\n\n" +
-                            "Thank you for managing your fleet with Travel Manager!";
+                            "Thank you for managing your fleet with Aarush Tours and Travels!";
                     if (isEditMode) {
                         navigateBackToOwnerRecords();
                     } else {

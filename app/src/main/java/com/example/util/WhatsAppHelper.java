@@ -13,36 +13,29 @@ public class WhatsAppHelper {
 
     public static void promptAndSendWhatsApp(Context context, String recipientName, String registeredPhone, String messageText) {
         String regPhoneClean = registeredPhone != null ? registeredPhone.trim() : "";
-        boolean hasRegisteredPhone = !regPhoneClean.isEmpty();
+        boolean hasRegPhone = !regPhoneClean.isEmpty() && !regPhoneClean.replaceAll("[^0-9]", "").equals(DEFAULT_ADMIN_NUMBER);
 
-        String[] options;
-        if (hasRegisteredPhone && !regPhoneClean.equals(DEFAULT_ADMIN_NUMBER)) {
-            options = new String[]{
-                    "Send to Registered Number (" + recipientName + ": " + regPhoneClean + ")",
-                    "Send to Default Admin (" + DEFAULT_ADMIN_NUMBER + ")"
-            };
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context)
+                .setTitle("Send WhatsApp Confirmation")
+                .setNegativeButton("Skip", null);
+
+        if (hasRegPhone) {
+            String label = recipientName != null && !recipientName.trim().isEmpty() ? recipientName.trim() : "Registered User";
+            builder.setMessage("Registration completed successfully!\nChoose where to send the WhatsApp message:");
+            builder.setPositiveButton("Send to " + label, (dialog, which) -> {
+                sendWhatsAppMessage(context, regPhoneClean, messageText);
+            });
+            builder.setNeutralButton("Send to Admin", (dialog, which) -> {
+                sendWhatsAppMessage(context, DEFAULT_ADMIN_NUMBER, messageText);
+            });
         } else {
-            options = new String[]{
-                    "Send to Default Admin (" + DEFAULT_ADMIN_NUMBER + ")"
-            };
+            builder.setMessage("Registration completed successfully!\nSend WhatsApp confirmation to Admin (" + DEFAULT_ADMIN_NUMBER + ")?");
+            builder.setPositiveButton("Send to Admin", (dialog, which) -> {
+                sendWhatsAppMessage(context, DEFAULT_ADMIN_NUMBER, messageText);
+            });
         }
 
-        new MaterialAlertDialogBuilder(context)
-                .setTitle("Send WhatsApp Confirmation")
-                .setMessage("Registration completed successfully!\nChoose recipient to send confirmation via WhatsApp:")
-                .setItems(options, (dialog, which) -> {
-                    if (options.length == 2) {
-                        if (which == 0) {
-                            sendWhatsAppMessage(context, regPhoneClean, messageText);
-                        } else {
-                            sendWhatsAppMessage(context, DEFAULT_ADMIN_NUMBER, messageText);
-                        }
-                    } else {
-                        sendWhatsAppMessage(context, DEFAULT_ADMIN_NUMBER, messageText);
-                    }
-                })
-                .setNegativeButton("Skip", null)
-                .show();
+        builder.show();
     }
 
     public static void sendWhatsAppMessage(Context context, String phoneNumber, String messageText) {

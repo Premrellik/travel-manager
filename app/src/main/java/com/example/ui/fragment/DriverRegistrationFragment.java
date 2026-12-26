@@ -318,7 +318,7 @@ public class DriverRegistrationFragment extends Fragment {
                                 "• Driver ID: " + newId + "\n" +
                                 "• Location: " + loc + "\n" +
                                 "• Driving Experience: " + exp + " years\n\n" +
-                                "Thank you for joining Travel Manager!";
+                                "Thank you for Registering with Aarush Tours and Travels!";
                         clearForm();
                         WhatsAppHelper.promptAndSendWhatsApp(requireContext(), name, phone, whatsappMsg);
                     } else {

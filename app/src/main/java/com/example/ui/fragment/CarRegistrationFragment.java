@@ -543,7 +543,7 @@ public class CarRegistrationFragment extends Fragment {
                                     "• Car Name: " + carName + " (" + modelYear + ")\n" +
                                     "• Location: " + carLoc + "\n" +
                                     "• Owner Name: " + ownerName + "\n\n" +
-                                    "Thank you for managing your vehicle with Travel Manager!";
+                                    "Thank you for managing your vehicle with Aarush Tours and Travels!";
                             clearCarForm();
                             loadOwnersList();
                             WhatsAppHelper.promptAndSendWhatsApp(requireContext(), ownerName, ownerPhone, whatsappMsg);
