@@ -9,16 +9,37 @@ import java.net.URLEncoder;
 
 public class WhatsAppHelper {
 
-    public static void promptAndSendWhatsApp(Context context, String recipientName, String phoneNumber, String messageText) {
-        if (phoneNumber == null || phoneNumber.trim().isEmpty()) {
-            return;
+    public static final String DEFAULT_ADMIN_NUMBER = "8639400905";
+
+    public static void promptAndSendWhatsApp(Context context, String recipientName, String registeredPhone, String messageText) {
+        String regPhoneClean = registeredPhone != null ? registeredPhone.trim() : "";
+        boolean hasRegisteredPhone = !regPhoneClean.isEmpty();
+
+        String[] options;
+        if (hasRegisteredPhone && !regPhoneClean.equals(DEFAULT_ADMIN_NUMBER)) {
+            options = new String[]{
+                    "Send to Registered Number (" + recipientName + ": " + regPhoneClean + ")",
+                    "Send to Default Admin (" + DEFAULT_ADMIN_NUMBER + ")"
+            };
+        } else {
+            options = new String[]{
+                    "Send to Default Admin (" + DEFAULT_ADMIN_NUMBER + ")"
+            };
         }
 
         new MaterialAlertDialogBuilder(context)
                 .setTitle("Send WhatsApp Confirmation")
-                .setMessage("Registration completed successfully!\n\nWould you like to send a confirmation message to " + recipientName + " (" + phoneNumber + ") via WhatsApp?")
-                .setPositiveButton("Send WhatsApp", (dialog, which) -> {
-                    sendWhatsAppMessage(context, phoneNumber, messageText);
+                .setMessage("Registration completed successfully!\nChoose recipient to send confirmation via WhatsApp:")
+                .setItems(options, (dialog, which) -> {
+                    if (options.length == 2) {
+                        if (which == 0) {
+                            sendWhatsAppMessage(context, regPhoneClean, messageText);
+                        } else {
+                            sendWhatsAppMessage(context, DEFAULT_ADMIN_NUMBER, messageText);
+                        }
+                    } else {
+                        sendWhatsAppMessage(context, DEFAULT_ADMIN_NUMBER, messageText);
+                    }
                 })
                 .setNegativeButton("Skip", null)
                 .show();
@@ -33,6 +54,11 @@ public class WhatsAppHelper {
 
             // Strip non-numeric characters for WhatsApp international format
             String cleanedNumber = phoneNumber.replaceAll("[^0-9]", "");
+            if (cleanedNumber.length() == 10) {
+                // Default Indian country code prefix for 10-digit mobile numbers
+                cleanedNumber = "91" + cleanedNumber;
+            }
+
             if (cleanedNumber.isEmpty()) {
                 Toast.makeText(context, "Invalid phone number format.", Toast.LENGTH_SHORT).show();
                 return;
