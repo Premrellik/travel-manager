@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group
+        android:id="@+id/group_registration"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_header_registration"
+            android:title="@string/nav_group_registration" />
+        <item
+            android:id="@+id/nav_driver_registration"
+            android:icon="@drawable/ic_driver"
+            android:title="@string/nav_driver_registration" />
+        <item
+            android:id="@+id/nav_owner_car_registration"
+            android:icon="@drawable/ic_owner"
+            android:title="@string/nav_owner_car_registration" />
+    </group>
+
+    <group
+        android:id="@+id/group_records"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_header_records"
+            android:title="@string/nav_group_records" />
+        <item
+            android:id="@+id/nav_driver_records"
+            android:icon="@drawable/ic_driver"
+            android:title="@string/nav_driver_records" />
+        <item
+            android:id="@+id/nav_car_records"
+            android:icon="@drawable/ic_car"
+            android:title="@string/nav_car_records" />
+        <item
+            android:id="@+id/nav_owner_records"
+            android:icon="@drawable/ic_owner"
+            android:title="@string/nav_owner_records" />
+    </group>
+
+    <group
+        android:id="@+id/group_admin"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_admin"
+            android:icon="@drawable/ic_admin"
+            android:title="@string/nav_admin_console" />
+    </group>
+</menu>

@@ -1,0 +1,182 @@
+<resources>
+    <string name="app_name">Travel Manager</string>
+
+    <!-- Navigation Drawer -->
+    <string name="nav_header_title">Travel Manager</string>
+    <string name="nav_header_subtitle">Fleet &amp; Business Management</string>
+    <string name="nav_dark_mode">Dark Mode</string>
+    <string name="nav_group_registration">REGISTRATION</string>
+    <string name="nav_group_records">RECORDS</string>
+    <string name="nav_driver_registration">Driver Registration</string>
+    <string name="nav_car_registration">Car Registration</string>
+    <string name="nav_driver_records">Driver Records</string>
+    <string name="nav_car_records">Car Records</string>
+    <string name="nav_owner_records">Owner Records</string>
+    <string name="nav_owner_car_registration">Register Owner &amp; Cars</string>
+    <string name="nav_admin_console">Admin Console</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <!-- Driver Registration Confirmation -->
+    <string name="confirm_driver_title">Confirm Driver Details</string>
+    <string name="confirm_driver_subtitle">Please review the entered driver details before saving to the database:</string>
+
+    <!-- Phase 2.1 Record Count Summary Bar -->
+    <string name="summary_total_drivers">Total Drivers: %1$d</string>
+    <string name="summary_showing_drivers">Showing %1$d of %2$d drivers</string>
+    <string name="summary_total_cars">Total Cars: %1$d</string>
+    <string name="summary_showing_cars">Showing %1$d of %2$d cars</string>
+    <string name="summary_total_owners">Total Owners: %1$d</string>
+    <string name="summary_showing_owners">Showing %1$d of %2$d owners</string>
+
+    <!-- Phase 2.2 Weekly Timeline Grouping -->
+    <string name="weekly_header_count_single">1 record</string>
+    <string name="weekly_header_count_multiple">%1$d records</string>
+
+    <!-- Phase 2.3 Excel Export -->
+    <string name="btn_export_excel">Export Excel</string>
+    <string name="export_dialog_title">Export Driver Records</string>
+    <string name="export_dialog_prompt">Choose which driver records to export to Excel (.xlsx):</string>
+    <string name="export_option_all">Export All Records</string>
+    <string name="export_option_search">Export Search Results</string>
+    <string name="msg_export_success">Driver records exported successfully (%1$d rows).</string>
+    <string name="msg_export_empty">No driver records found to export.</string>
+
+    <!-- Owner and Cars Registration -->
+    <string name="owner_cars_registration_title">Register Owner and Cars</string>
+    <string name="owner_cars_edit_title">Edit Owner and Cars</string>
+    <string name="confirm_submission_title">Confirm Details</string>
+    <string name="confirm_submission_subtitle">Please review all entered details before submitting to the database:</string>
+    <string name="owner_details_title">Owner Details</string>
+    <string name="car_details_title">Car Details</string>
+    <string name="car_form_label">Car %1$d</string>
+    <string name="btn_add_car">+ Add Car</string>
+    <string name="btn_save_owner_and_cars">Save Owner and Cars</string>
+    <string name="label_vehicle_reg_num">Vehicle Registration Number *</string>
+    <string name="label_car_make_name">Car Name / Make *</string>
+    <string name="label_model_year">Model Year *</string>
+    <string name="label_vehicle_location">Vehicle Location *</string>
+    <string name="msg_owner_cars_saved">Owner and car details saved successfully.</string>
+
+    <!-- Admin Console -->
+    <string name="admin_password_title">Admin Verification</string>
+    <string name="admin_password_prompt">Enter 4-digit admin password to access administrative features:</string>
+    <string name="admin_password_incorrect">Incorrect admin password. Access denied.</string>
+    <string name="admin_console_title">Database Administration</string>
+    <string name="admin_force_reset_title">Force Reset Database</string>
+    <string name="admin_force_reset_desc">Permanently wipe all records (drivers, cars, owners) and reset primary key auto-increment IDs back to 1.</string>
+    <string name="admin_btn_force_reset">FORCE RESET ALL RECORDS &amp; PRIMARY KEYS</string>
+    <string name="admin_reset_confirm_title">Confirm Force Reset</string>
+    <string name="admin_reset_confirm_msg">Are you sure you want to force delete all drivers, cars, and owners? Primary key auto-increment IDs will be reset to default position (1).</string>
+    <string name="admin_reset_success">All database records deleted and primary key IDs reset to 1.</string>
+    <string name="admin_driver_title">Driver Records</string>
+    <string name="admin_driver_desc">Force delete all registered drivers and reset the Driver primary key ID counter to 1.</string>
+    <string name="admin_btn_delete_drivers">Force Delete Drivers</string>
+    <string name="admin_car_title">Car Records</string>
+    <string name="admin_car_desc">Force delete all registered cars and reset the Car primary key ID counter to 1.</string>
+    <string name="admin_btn_delete_cars">Force Delete Cars</string>
+    <string name="admin_owner_title">Owner Records &amp; Linked Cars</string>
+    <string name="admin_owner_desc">Force delete all owners along with all associated car entries and reset primary key ID counters to 1.</string>
+    <string name="admin_btn_delete_owners">Force Delete Owners &amp; Cars</string>
+
+    <!-- General Actions -->
+    <string name="action_save">Save</string>
+    <string name="action_update">Update</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_view_details">View Details</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_confirm">Confirm</string>
+
+    <!-- Driver Form -->
+    <string name="driver_registration_title">Driver Registration</string>
+    <string name="driver_edit_title">Edit Driver</string>
+    <string name="driver_name_label">Driver Name *</string>
+    <string name="driver_name_hint">e.g. John Doe</string>
+    <string name="driver_age_label">Age *</string>
+    <string name="driver_age_hint">e.g. 28</string>
+    <string name="driver_exp_label">Driving Experience (Years) *</string>
+    <string name="driver_exp_hint">e.g. 5 (0 is allowed)</string>
+    <string name="driver_location_label">Location *</string>
+    <string name="driver_location_hint">e.g. Chicago, IL</string>
+    <string name="driver_phone_label">Phone Number *</string>
+    <string name="driver_phone_hint">e.g. +1 555-0199 or 555-0199</string>
+
+    <!-- Car Form -->
+    <string name="car_registration_title">Car Registration</string>
+    <string name="car_edit_title">Edit Car</string>
+    <string name="car_name_label">Car Name / Model *</string>
+    <string name="car_name_hint">e.g. Toyota Camry</string>
+    <string name="car_year_label">Model Year *</string>
+    <string name="car_year_hint">e.g. 2022</string>
+    <string name="car_location_label">Car Location *</string>
+    <string name="car_location_hint">e.g. Chicago Depot</string>
+    <string name="checkbox_register_owner">Register Car Owner Details</string>
+    <string name="owner_option_new">Register New Owner</string>
+    <string name="owner_option_existing">Select Existing Owner</string>
+    <string name="select_existing_owner_prompt">Select an owner...</string>
+
+    <!-- Owner Form -->
+    <string name="owner_section_title">Car Owner Details</string>
+    <string name="owner_edit_title">Edit Owner</string>
+    <string name="owner_name_label">Owner Name *</string>
+    <string name="owner_name_hint">e.g. Sarah Smith</string>
+    <string name="owner_phone_label">Owner Phone *</string>
+    <string name="owner_phone_hint">e.g. +1 555-0123</string>
+    <string name="owner_age_label">Owner Age (Optional)</string>
+    <string name="owner_age_hint">e.g. 45</string>
+    <string name="owner_location_label">Owner Location *</string>
+    <string name="owner_location_hint">e.g. Dallas, TX</string>
+
+    <!-- Validation Errors -->
+    <string name="error_required">This field is required</string>
+    <string name="error_invalid_age">Age must be between 18 and 80</string>
+    <string name="error_invalid_owner_age">Owner age must be between 18 and 120</string>
+    <string name="error_invalid_exp">Experience must be 0 or greater (up to 60 years)</string>
+    <string name="error_invalid_phone">Invalid phone number (minimum 7 digits required)</string>
+    <string name="error_invalid_year">Model year must be between 1980 and current year + 1</string>
+    <string name="error_owner_not_selected">Please select an existing owner from the list</string>
+    <string name="error_fill_required_fields">Please fill in the required fields.</string>
+    <string name="error_invalid_phone_toast">Invalid phone number.</string>
+
+    <!-- Success Messages -->
+    <string name="msg_driver_saved">Driver record saved successfully.</string>
+    <string name="msg_driver_updated">Driver record updated successfully.</string>
+    <string name="msg_car_saved">Car record saved successfully.</string>
+    <string name="msg_car_owner_saved">Car and owner records saved successfully.</string>
+    <string name="msg_car_owner_linked">Car record saved and owner linked successfully.</string>
+    <string name="msg_car_updated">Car record updated successfully.</string>
+    <string name="msg_owner_updated">Owner details updated successfully.</string>
+    <string name="msg_record_deleted">Record deleted successfully.</string>
+
+    <!-- Empty and Status States -->
+    <string name="no_records_registered">No records registered yet.</string>
+    <string name="no_matching_records">No matching records found.</string>
+
+    <!-- Deletion Dialogs -->
+    <string name="delete_driver_title">Delete Driver</string>
+    <string name="delete_driver_message">Are you sure you want to delete driver "%1$s"? This action cannot be undone.</string>
+    <string name="delete_car_title">Delete Car</string>
+    <string name="delete_car_message">Are you sure you want to delete car "%1$s"? The owner record will be kept.</string>
+    <string name="delete_owner_title">Delete Owner</string>
+    <string name="delete_owner_no_cars_message">Are you sure you want to delete owner "%1$s"?</string>
+    <string name="delete_owner_with_cars_title">Owner Has Associated Cars</string>
+    <string name="delete_owner_with_cars_message">Owner "%1$s" currently has %2$d associated car(s). Silently deleting cars is prohibited.\n\nPlease choose how to proceed:</string>
+    <string name="btn_unlink_and_delete">Unlink Cars &amp; Delete Owner</string>
+    <string name="btn_reassign_cars">Reassign Cars to Another Owner</string>
+
+    <!-- Unsaved Changes Dialog -->
+    <string name="unsaved_changes_title">Discard Unsaved Changes?</string>
+    <string name="unsaved_changes_message">You have unsaved changes. Are you sure you want to leave?</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep Editing</string>
+
+    <!-- Duplicate Warnings -->
+    <string name="duplicate_warning_title">Potential Duplicate Detected</string>
+    <string name="duplicate_driver_phone_warning">A driver with phone number "%1$s" already exists (%2$s). Do you still wish to save this record?</string>
+    <string name="duplicate_owner_phone_warning">An owner with phone number "%1$s" already exists (%2$s). Do you still wish to proceed?</string>
+    <string name="duplicate_car_warning">A car named "%1$s" with model year %2$d at "%3$s" already exists. Do you still wish to proceed?</string>
+    <string name="action_proceed_anyway">Proceed Anyway</string>
+</resources>

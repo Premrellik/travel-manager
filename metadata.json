@@ -1,0 +1,6 @@
+{
+  "name": "Travel Manager",
+  "description": "Native Android Travel Business App for managing drivers, cars, and car owners with local Room database persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
